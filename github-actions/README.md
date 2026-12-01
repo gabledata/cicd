@@ -5,9 +5,7 @@ These Actions are thin interfaces to expose [Gable's Command Line Interface](htt
 the right exit codes are returned based on your configuration in Gable.
 
 * [Check Data Assets](check-data-assets/): Check if data assets are in compliance with existing data contracts.
-* [Publish Contracts](publish-contracts/): Publish data contracts to the Gable platform.
 * [Register data assets](register-data-assets/): Register and update data assets with the Gable platform.
-* [Validate Contracts](validate-contracts/): Validate data contracts are well formed.
 
 ## Usage
 

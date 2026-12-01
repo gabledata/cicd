@@ -5,8 +5,6 @@
 ##   GABLE_VERSION: The version of the gable CLI to install. Defaults to latest.
 ##   GABLE_ALLOW_PRE_RELEASE: Whether or not to install pre-release versions of Gable. Defaults to false.
 ##   PYTHON_PATH: [Optional] Path to the python executable to use, which allows you to create a virtual environment and install any necessary dependencies before running gable. If not provided, the default python executable will be used.
-### Contract Validation & Publishing:
-##   GABLE_CONTRACT_PATHS: The path to the contract file(s) to validate & publish
 ### Data Asset Registration:
 ##   GABLE_DATA_ASSET_REGISTER_OPTIONS: Options passed in to the 'gable data-asset register' command
 ### Data Asset Check:
@@ -58,32 +56,6 @@
       if [ -z "$GABLE_MR_COMMENT_MARKDOWN" ]; then
         echo No contract violations found.
       fi
-.validate-contracts:
-  image: python:3.11
-  variables:
-    GABLE_VERSION:
-      value: 'latest'
-  script:
-    - *install-gable-before
-    - |
-      echo "Validating Contracts..."
-      echo "Gable Endpoint $GABLE_API_ENDPOINT"
-      echo "Contract Path(s) $GABLE_CONTRACT_PATHS"
-      gable contract validate $GABLE_CONTRACT_PATHS
-
-.publish-contracts:
-  image: python:3.11
-  variables:
-    GABLE_VERSION:
-      value: 'latest'
-  script:
-    - *install-gable-before
-    - |
-      echo "Publishing Contracts..."
-      echo "Gable Endpoint $GABLE_API_ENDPOINT"
-      echo "Contract Path(s) $GABLE_CONTRACT_PATHS"
-      gable contract publish $GABLE_CONTRACT_PATHS
-
 .register-data-assets:
   variables:
     GABLE_VERSION:
